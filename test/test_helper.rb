@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "simplecov_helper"
+
 # Configure Rails Environment
 ENV["RAILS_ENV"] = "test"
 

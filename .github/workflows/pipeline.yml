@@ -6,6 +6,7 @@ on:
 jobs:
   tests:
     uses: Invoca/ruby-test-matrix-workflow/.github/workflows/ruby-test-matrix.yml@main
+    secrets: inherit
     with:
       pre-test-hook: "bundle exec rails db:migrate"
       test-command: "bundle exec rake test"
