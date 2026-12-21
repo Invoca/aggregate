@@ -36,7 +36,7 @@ jobs:
       - name: Wait for status checks
         if: env.COMMIT_AUTHOR == 'gem-update'
         id: wait-for-status
-        uses: WyriHaximus/github-action-wait-for-status@v1.8
+        uses: WyriHaximus/github-action-wait-for-status@c638eadb55e7c6d951b0eb5fff5733569d82b03e # v1.8
         with:
           ignoreActions: merge # the job id or name; to prevent the workflow from getting stuck waiting on itself
         env:
