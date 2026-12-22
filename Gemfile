@@ -21,6 +21,9 @@ gem 'test-unit', '3.6.2'
 
 gem "concurrent-ruby", "~> 1.3", "< 1.3.5"
 
+# json 3 removed the quirks_mode option that ActiveSupport 7.0, 7.1, and 8.0 still pass to JSON.generate
+gem "json", "< 3"
+
 gem "base64", ">= 0.2.0"
 gem "bigdecimal", ">= 3.1"
 gem "mutex_m", ">= 0.3.0"
