@@ -19,6 +19,13 @@ class CiMatrixTest < ActiveSupport::TestCase
 
     assert_equal ["3.1", "3.2", "3.3", "3.4"], matrix.fetch('ruby')
     assert_equal EXPECTED_SKIPS, skips
-    assert_equal ['tests'], jobs.fetch('build_success').fetch('needs')
+  end
+
+  should "fail build_success, not skip it, when any matrix cell fails" do
+    gate = YAML.load_file(File.join(ROOT, '.github/workflows/ruby-test-matrix.yml')).fetch('jobs').fetch('build_success')
+
+    assert_equal 'always()', gate['if']
+    assert_equal ['tests'], gate['needs']
+    assert_equal '${{ toJSON(needs) }}', gate.fetch('steps').first.fetch('with')['jobs']
   end
 end
